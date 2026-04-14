@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adnan Safdar — Idea Generator</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lav-50: #f5f3ff;
+      --lav-100: #ede9fe;
+      --lav-200: #ddd6fe;
+      --lav-400: #a78bfa;
+      --lav-500: #8b5cf6;
+      --lav-600: #7c3aed;
+      --lav-700: #6d28d9;
+      --lav-900: #2e1065;
+      --white: #ffffff;
+      --gray-50: #fafafa;
+      --gray-400: #9ca3af;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 999px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--white);
+      color: var(--gray-800);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--lav-100);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--lav-700);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo span {
+      font-weight: 400;
+      color: var(--gray-400);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--gray-600);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--lav-600); }
+
+    /* HERO */
+    .hero {
+      padding: 100px 2rem 80px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lav-100);
+      color: var(--lav-700);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lav-500);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      color: var(--gray-800);
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--lav-600);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--gray-600);
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--lav-600);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--lav-700); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--lav-700);
+      border: 1.5px solid var(--lav-200);
+      padding: 12px 28px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { background: var(--lav-50); border-color: var(--lav-400); }
+
+    /* DEMO CARD */
+    .demo-section {
+      padding: 40px 2rem 80px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .demo-card {
+      background: var(--lav-50);
+      border: 1px solid var(--lav-200);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      text-align: center;
+    }
+
+    .demo-card-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: var(--lav-500);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .idea-display {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .idea-text {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gray-800);
+      line-height: 1.45;
+      letter-spacing: -0.3px;
+      transition: opacity 0.3s;
+    }
+
+    .platform-pills {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 28px 0;
+    }
+
+    .pill {
+      padding: 7px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid var(--lav-200);
+      background: var(--white);
+      color: var(--gray-600);
+      transition: all 0.18s;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--lav-600);
+      color: #fff;
+      border-color: var(--lav-600);
+    }
+
+    .generate-btn {
+      background: var(--lav-600);
+      color: #fff;
+      border: none;
+      padding: 13px 36px;
+      border-radius: var(--radius-full);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .generate-btn:hover { background: var(--lav-700); transform: translateY(-1px); }
+    .generate-btn:active { transform: scale(0.97); }
+
+    .spin { animation: spin 0.6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* FEATURES */
+    .features {
+      padding: 60px 2rem 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: var(--lav-500);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      text-align: center;
+      color: var(--gray-800);
+      margin-bottom: 48px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--lav-100);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--lav-300, var(--lav-200));
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--lav-100);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .feature-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    /* HOW IT WORKS */
+    .how-section {
+      background: var(--lav-50);
+      border-top: 1px solid var(--lav-100);
+      border-bottom: 1px solid var(--lav-100);
+      padding: 80px 2rem;
+    }
+
+    .how-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 48px;
+    }
+
+    .step {
+      display: flex;
+      gap: 24px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 44px;
+      width: 1px;
+      height: calc(100% - 4px);
+      background: var(--lav-200);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--lav-300, var(--lav-200));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--lav-600);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-body {
+      padding-bottom: 36px;
+      padding-top: 8px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 2rem;
+      text-align: center;
+      border-top: 1px solid var(--lav-100);
+    }
+
+    footer p {
+      font-size: 13px;
+      color: var(--gray-400);
+    }
+
+    footer strong {
+      color: var(--lav-600);
+      font-weight: 500;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: var(--lav-100);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .hero { padding: 70px 1.2rem 60px; }
+      .demo-section, .features, footer { padding-left: 1.2rem; padding-right: 1.2rem; }
+      .demo-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Adnan Safdar <span>/ projects</span></div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="mailto:adnan@example.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Coding Project — 2025
+    </div>
+    <h1><em>Adnan Safdar</em><br />Project</h1>
+    <h2 style="font-size: clamp(18px, 3vw, 26px); font-weight: 400; color: var(--gray-600); letter-spacing: -0.5px; margin-bottom: 16px;">Never run out of <span style="color: var(--lav-600); font-weight: 500;">content ideas</span> again</h2>
+    <p class="hero-sub">
+      An AI-powered idea generator for YouTube videos, Instagram reels, and social content — built to keep your creative pipeline full.
+    </p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn-primary">Try the generator</a>
+      <a href="#how" class="btn-secondary">See how it works</a>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo-section" id="demo">
+    <div class="demo-card">
+      <div class="demo-card-label">Live Demo</div>
+
+      <div class="idea-display">
+        <p class="idea-text" id="idea-text">Select a platform and hit generate ✦</p>
+      </div>
+
+      <div class="platform-pills">
+        <button class="pill active" data-platform="youtube">YouTube</button>
+        <button class="pill" data-platform="instagram">Instagram</button>
+        <button class="pill" data-platform="reels">Reels</button>
+        <button class="pill" data-platform="shorts">Shorts</button>
+        <button class="pill" data-platform="podcast">Podcast</button>
+      </div>
+
+      <button class="generate-btn" id="gen-btn" onclick="generateIdea()">
+        <svg id="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Generate idea
+      </button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-label">What it does</div>
+    <h2 class="section-title">Built for content creators</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">▶</div>
+        <div class="feature-title">YouTube ideas</div>
+        <div class="feature-desc">Get full video concepts with hooks, titles, and thumbnail angles tailored for YouTube's algorithm.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◈</div>
+        <div class="feature-title">Instagram & Reels</div>
+        <div class="feature-desc">Short-form content ideas with trending formats, caption starters, and hashtag direction.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <div class="feature-title">Niche targeting</div>
+        <div class="feature-desc">Feed it your niche and audience — the ideas adapt to your specific content style and goals.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⟳</div>
+        <div class="feature-title">Batch generation</div>
+        <div class="feature-desc">Generate a week's worth of content ideas in seconds. Save, export, and plan your calendar.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <div class="feature-title">Trend detection</div>
+        <div class="feature-desc">Suggestions are informed by what's currently trending so you stay relevant and timely.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⌘</div>
+        <div class="feature-title">Multi-platform</div>
+        <div class="feature-desc">One input, multiple outputs. Get the same idea adapted for YouTube, Instagram, and Shorts at once.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how">
+    <div class="how-inner">
+      <div class="section-label">Process</div>
+      <h2 class="section-title">How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Choose your platform</div>
+            <div class="step-desc">Select YouTube, Instagram, Reels, Shorts, or Podcast. The system adapts idea format and length accordingly.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Enter your niche (optional)</div>
+            <div class="step-desc">Provide your content niche or topic area — tech, fitness, finance, cooking — for highly targeted results.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Generate ideas</div>
+            <div class="step-desc">The AI engine processes trending data and creative patterns to output fresh, actionable content ideas instantly.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Save and plan</div>
+            <div class="step-desc">Bookmark your favourites, export to a content calendar, or regenerate for more variety — all in one place.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built by <strong>Adnan Safdar</strong> &mdash; a personal coding project exploring AI-powered content tools.</p>
+    <p style="margin-top: 6px;">Made with curiosity &amp; lavender ✦</p>
+  </footer>
+
+  <script>
+    const ideas = {
+      youtube: [
+        "I tried every productivity method for 30 days — here's what actually worked",
+        "Why most people fail at building habits (and how to fix it in 5 minutes)",
+        "The side hustle nobody talks about in 2025",
+        "I automated my entire workflow — this is what happened",
+        "Watch me build a full project from scratch in 6 hours",
+        "The honest truth about learning to code as a beginner",
+        "10 things I wish I knew before starting my YouTube channel",
+        "What 1 year of consistent posting actually looks like",
+      ],
+      instagram: [
+        "5 tools every creator needs on their phone right now",
+        "This one mindset shift doubled my engagement rate",
+        "My morning routine — no fluff, just what actually works",
+        "Lessons from 100 posts in 100 days",
+        "The real reason your posts aren't growing",
+        "Before vs after: what changing my aesthetic did to my follower count",
+      ],
+      reels: [
+        "POV: you finally learn the skill that changes everything",
+        "Things no one tells you about going viral",
+        "Watch how I edit a reel in under 3 minutes",
+        "The 3-second hook that stopped my scroll — here's why it works",
+        "Day in my life as a solo creator",
+        "How I plan a month of content in one Sunday afternoon",
+      ],
+      shorts: [
+        "One tip to instantly improve your thumbnails",
+        "The fastest way to write a YouTube title that gets clicks",
+        "Why I deleted 50 videos (and gained more subscribers after)",
+        "This free tool saves me 3 hours every week",
+        "The algorithm trick no one is talking about",
+      ],
+      podcast: [
+        "From broke to building: the untold creator journey",
+        "What I learned from interviewing 50 successful freelancers",
+        "The mental health side of running a creative business",
+        "How AI is changing the content creator economy",
+        "Deep dive: why authenticity is your biggest competitive advantage",
+        "Solo episode: the year everything changed",
+      ],
+    };
+
+    let activePlatform = 'youtube';
+
+    document.querySelectorAll('.pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activePlatform = pill.dataset.platform;
+      });
+    });
+
+    function generateIdea() {
+      const btn = document.getElementById('gen-btn');
+      const icon = document.getElementById('gen-icon');
+      const text = document.getElementById('idea-text');
+
+      icon.classList.add('spin');
+      text.style.opacity = '0.3';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        const list = ideas[activePlatform];
+        const idea = list[Math.floor(Math.random() * list.length)];
+        text.textContent = idea;
+        text.style.opacity = '1';
+        icon.classList.remove('spin');
+        btn.disabled = false;
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>
